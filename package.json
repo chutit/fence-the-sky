@@ -1,0 +1,8 @@
+{
+  "name": "fence-the-sky",
+  "version": "0.7.0",
+  "private": true,
+  "description": "A 60 second touch game for event booths: draw light fences and herd robot cows up through the sky.",
+  "scripts": { "test": "node --test tests/rules.test.js", "balance": "node tests/balance.js" },
+  "license": "MIT"
+}

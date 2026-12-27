@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fence the Sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div id="top"><span id="cows"></span><span id="clock"></span><span id="points"></span></div>
+  <div id="frame"><div id="field">
+    <canvas id="c" width="800" height="1200"></canvas>
+    <div id="sheet" class="title">
+      <p id="brand" hidden></p>
+      <h1 id="head"></h1>
+      <p id="prize" hidden></p>
+      <ol id="how">
+        <li><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M20 60 78 28" stroke="#6ff0ff" stroke-width="7" stroke-linecap="round"/><circle cx="78" cy="28" r="12" fill="#f2c9a5"/><path d="M78 28 92 56" stroke="#f2c9a5" stroke-width="16" stroke-linecap="round"/></svg><span id="h1"></span></li>
+        <li><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M18 66 82 66" stroke="#6ff0ff" stroke-width="7" stroke-linecap="round"/><path d="M22 26 44 50" stroke="#fff" stroke-width="3" stroke-dasharray="4 5"/><g transform="translate(62 34) rotate(-45)"><rect x="-19" y="-13" width="32" height="26" rx="9" fill="#f4f1e6"/><rect x="8" y="-9" width="16" height="18" rx="6" fill="#27304a"/><circle cx="-4" r="6" fill="#ffc94d"/></g></svg><span id="h2"></span></li>
+        <li><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M28 0H72V30H28Z" fill="#c08f45"/><path d="M4 30H28M72 30H96" stroke="#fff" stroke-width="5"/><g transform="translate(50 46) rotate(-90)"><rect x="-19" y="-13" width="32" height="26" rx="9" fill="#f4f1e6"/><rect x="8" y="-9" width="16" height="18" rx="6" fill="#27304a"/><circle cx="-4" r="6" fill="#ffc94d"/></g></svg><span id="h3"></span></li>
+      </ol>
+      <div id="sum" hidden><span id="a1"></span><b id="b1"></b><span id="a2"></span><b id="b2"></b><span id="a3"></span><b id="b3"></b></div>
+      <div id="name" hidden><p id="ask"></p><div id="letters"></div></div>
+      <ol id="best" hidden></ol>
+      <p id="tell" hidden></p>
+      <button id="go" type="button"></button>
+      <button id="brag" type="button" hidden></button>
+      <div id="tools"><button id="snd" type="button"></button><button id="lang" type="button"></button></div>
+      <span id="ver"></span>
+    </div>
+  </div></div>
+</main>
+<script src="config.js"></script>
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
