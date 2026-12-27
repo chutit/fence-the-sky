@@ -6,10 +6,12 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TEXT = {
   en: { title: 'Fence the Sky', h1: 'Draw a fence with your finger', h2: 'A cow that hits it turns gold for 4 seconds', h3: 'The gate opens for gold cows only', go: 'Play', again: 'Play again', save: 'Save my name',
     cows: 'cows', floor: 'Floor', pts: 'points', cowsX: n => `${n} cows × 10`, floorsX: n => `${n} floors × 50`, wolvesX: n => `${n} wolves × 20`, fresh: 'New', news: { arc: 'Swipe over a present to get new fences', wolf: 'Wolf! Draw a fence in its way: +20', fly: 'A firefly turns cows gold', dog: 'The dog sends cows to the gate', storm: 'Storm clouds burn your fences' }, got: { arc: 'Curved fence: throws cows at the gate', bent: 'Two-piece fence: gold lasts twice as long' }, ask: 'You are in the top 5. Your 3 letters:', best: 'Top 5 on this screen', none: 'No scores yet. Be the first.',
-    pause: 'Paused', resume: 'Tap to go on. Swipe back again to leave.', hint: 'Draw a line in front of a cow', fences: 'fences', son: 'Sound on', soff: 'Sound off', other: 'Tiếng Việt', prize: 'You won a prize! Show this screen to our team.', tell: 'What annoyed you? One line in the comments and I will fix it.', brag: 'Copy my score', done: 'Copied', say: (p, f) => `I got ${p} points and reached floor ${f} in Fence the Sky. Can you beat that?`, names: ['Meadow', 'Cloud deck', 'Sunset', 'Night sky', 'Space'] },
+    pause: 'Paused', resume: 'Tap to go on. Swipe back again to leave.', hint: 'Draw a line in front of a cow', fences: 'fences', son: 'Sound on', soff: 'Sound off', other: 'Tiếng Việt', prize: 'You won a prize! Show this screen to our team.', tell: 'What annoyed you? One line in the comments and I will fix it.', brag: 'Copy my score', done: 'Copied', say: (p, f) => `I got ${p} points and reached floor ${f} in Fence the Sky. Can you beat that?`, names: ['Meadow', 'Cloud deck', 'Sunset', 'Night sky', 'Space'],
+    staff: 'Today at this booth', played: 'Games finished', avg: 'Average score', top: 'Best score', won: 'Prizes won', shut: 'Close' },
   vi: { title: 'Rào Ảo', h1: 'Kéo ngón tay để vẽ rào', h2: 'Bò chạm rào thì đèn vàng sáng 4 giây', h3: 'Cổng chỉ mở cho bò đèn vàng', go: 'Chơi', again: 'Chơi lại', save: 'Lưu tên',
     cows: 'con', floor: 'Tầng', pts: 'điểm', cowsX: n => `${n} con × 10`, floorsX: n => `${n} tầng × 50`, wolvesX: n => `${n} con sói × 20`, fresh: 'Mới', news: { arc: 'Quét tay qua hộp quà để lụm rào mới', wolf: 'Sói! Vẽ rào chặn đường để đuổi: +20', fly: 'Đom đóm chạm bò nào, bò đó sáng vàng', dog: 'Chó chăn bò lùa bò về phía cổng', storm: 'Mây giông sẽ đốt rào' }, got: { arc: 'Rào vòng cung: bật bò thẳng về cổng', bent: 'Rào 2 khúc: bò sáng vàng lâu gấp đôi' }, ask: 'Bạn vào top 5. Chọn 3 chữ tên bạn:', best: 'Top 5 trên máy này', none: 'Chưa ai có điểm. Bạn mở hàng nhé.',
-    pause: 'Tạm dừng', resume: 'Chạm để chơi tiếp. Vuốt lùi lần nữa để thoát.', hint: 'Vẽ một nét chắn trước đầu con bò', fences: 'rào', son: 'Tiếng: bật', soff: 'Tiếng: tắt', other: 'English', prize: 'Bạn có quà! Đưa màn hình này cho nhân viên.', tell: 'Chỗ nào làm bạn khó chịu? Để lại một câu bình luận, tôi sửa.', brag: 'Chép điểm để khoe', done: 'Đã chép', say: (p, f) => `Tôi được ${p} điểm, lên tầng ${f} trong game Rào Ảo. Bạn hơn được không?`, names: ['Đồng cỏ', 'Tầng mây', 'Hoàng hôn', 'Trời đêm', 'Vũ trụ'] }
+    pause: 'Tạm dừng', resume: 'Chạm để chơi tiếp. Vuốt lùi lần nữa để thoát.', hint: 'Vẽ một nét chắn trước đầu con bò', fences: 'rào', son: 'Tiếng: bật', soff: 'Tiếng: tắt', other: 'English', prize: 'Bạn có quà! Đưa màn hình này cho nhân viên.', tell: 'Chỗ nào làm bạn khó chịu? Để lại một câu bình luận, tôi sửa.', brag: 'Chép điểm để khoe', done: 'Đã chép', say: (p, f) => `Tôi được ${p} điểm, lên tầng ${f} trong game Rào Ảo. Bạn hơn được không?`, names: ['Đồng cỏ', 'Tầng mây', 'Hoàng hôn', 'Trời đêm', 'Vũ trụ'],
+    staff: 'Hôm nay tại gian hàng', played: 'Số lượt chơi xong', avg: 'Điểm trung bình', top: 'Điểm cao nhất', won: 'Số quà đã trao', shut: 'Đóng' }
 };
 /* body colour, two field stripes, wall colour, for each floor */
 const LOOK = [['#1f5a43', '#2f6b4f', '#347457', '#17382d'], ['#4f94b8', '#7db9d6', '#8cc4de', '#2d6684'], ['#b4553f', '#d97a52', '#e2885c', '#7c3040'], ['#141d47', '#1f2b61', '#24326d', '#0d1433'], ['#0a0a1c', '#15132f', '#1a1739', '#05050f']];
@@ -22,6 +24,14 @@ const save = (k, v) => { mem[k] = v; try { localStorage.setItem('fts-' + k, JSON
 let lang = load('lang', BOOTH.lang || ((navigator.language || '').startsWith('vi') ? 'vi' : 'en')), sound = load('sound', true), top5 = load('top5', []);
 let G = newGame(), mode = 'title', drag = null, drew = false, bits = [], idle = 0, paused = false, demoT = 0, mine = -1, abc = load('abc', [0, 0, 0]), audio = null, lastTouch = 0, lastSec = 0;
 const T = () => TEXT[lang];
+/* today's numbers for the booth staff, kept on this device and started again each day */
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const dayStats = () => { const s = load('stats', null); return s && s.day === today() ? s : { day: today(), games: 0, total: 0, best: 0, prizes: 0 }; };
+function countGame(p) {
+  const s = dayStats(); s.games++; s.total += p; s.best = Math.max(s.best, p);
+  if (BOOTH.prizeAt > 0 && p >= BOOTH.prizeAt) s.prizes++;
+  save('stats', s);
+}
 
 /* ---------- sound: every note is made here, no audio files ---------- */
 function beep(hz, len = .1, kind = 'triangle', wait = 0) {
@@ -189,8 +199,13 @@ function screen() {
   $('sheet').hidden = mode === 'play'; $('how').hidden = mode !== 'title'; $('sum').hidden = !(end || name); $('name').hidden = !name; $('best').hidden = name || (mode === 'title' && !top5.length);
   put('head', end || name ? `${score(G)} ${t.pts}` : t.title); put('h1', t.h1); put('h2', t.h2); put('h3', t.h3);
   put('a1', t.cowsX(G.saved)); put('b1', String(G.saved * RULES.perCow)); put('a2', t.floorsX(floorsDone(G))); put('b2', `+ ${floorsDone(G) * RULES.perFloor}`); put('a3', t.wolvesX(G.wolves)); put('b3', `+ ${G.wolves * RULES.perWolf}`);
-  put('ask', t.ask); put('ver', BOOTH.version || ''); $('ver').hidden = mode !== 'title'; put('tell', t.tell); $('tell').hidden = !(end && BOOTH.ask); put('brag', t.brag); $('brag').hidden = !end; put('brand', BOOTH.brand); $('brand').hidden = !BOOTH.brand || mode !== 'title'; put('prize', t.prize); $('prize').hidden = !((end || name) && BOOTH.prizeAt > 0 && score(G) >= BOOTH.prizeAt); put('go', name ? t.save : end ? t.again : t.go); put('snd', sound ? t.son : t.soff); put('lang', t.other); board();
+  put('ask', t.ask); put('ver', BOOTH.version || ''); $('ver').hidden = mode !== 'title'; put('tell', t.tell); $('tell').hidden = !(end && BOOTH.ask); put('brag', t.brag); $('brag').hidden = !end; put('brand', BOOTH.brand); $('brand').hidden = !BOOTH.brand || mode !== 'title'; put('prize', t.prize); $('prize').hidden = !((end || name) && BOOTH.prizeAt > 0 && score(G) >= BOOTH.prizeAt); put('go', name ? t.save : end ? t.again : t.go); put('snd', sound ? t.son : t.soff); put('lang', t.other); board(); staff();
   $('letters').innerHTML = abc.map((n, i) => `<div><button type="button" data-i="${i}" data-d="1" aria-label="Letter ${i + 1} next">▲</button><b>${LET[n]}</b><button type="button" data-i="${i}" data-d="-1" aria-label="Letter ${i + 1} back">▼</button></div>`).join('');
+}
+function staff() {
+  const t = T(), s = dayStats(); if (mode !== 'title') $('staff').hidden = true;
+  put('staffHead', t.staff); put('st1', t.played); put('st2', t.avg); put('st3', t.top); put('st4', t.won); put('shut', t.shut);
+  put('sn1', String(s.games)); put('sn2', String(s.games ? Math.round(s.total / s.games) : 0)); put('sn3', String(s.best)); put('sn4', String(s.prizes));
 }
 function start() {
   try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {}
@@ -209,6 +224,11 @@ $('lang').onclick = () => { lang = lang === 'en' ? 'vi' : 'en'; save('lang', lan
 /* booth staff: hold the "Top 5" line for 3 seconds to clear the board */
 let hold; $('best').onpointerdown = e => { if (e.target.closest('li') === $('best').firstChild) hold = setTimeout(() => { top5 = []; mine = -1; save('top5', top5); screen(); }, 3000); };
 $('best').onpointerup = $('best').onpointerleave = () => clearTimeout(hold);
+/* booth staff: hold the version label for 3 seconds to see today's numbers */
+let peek; $('ver').onpointerdown = () => { clearTimeout(peek); peek = setTimeout(() => { if (mode !== 'title') return; staff(); $('staff').hidden = false; }, 3000); };
+$('ver').onpointerup = $('ver').onpointerleave = $('ver').onpointercancel = () => clearTimeout(peek);
+$('ver').oncontextmenu = e => e.preventDefault();
+$('shut').onclick = () => { $('staff').hidden = true; };
 
 let prev = 0;
 function loop(now) {
@@ -216,7 +236,7 @@ function loop(now) {
   if (mode === 'title') { demoT += dt; if (demoT > .8) { demoT = 0; robotFence(G, .2); } step(G, dt); react(); if (G.over) G = newGame(); }
   if (mode === 'play' && !paused) {
     step(G, dt); react();
-    if (G.over) { drag = null; const p = score(G); mode = p > 0 && (top5.length < 5 || p > top5[top5.length - 1].p) ? 'name' : 'end'; [392, 494, 588].forEach((f, i) => beep(f, .3, 'triangle', i * .13)); idle = 0; screen(); }
+    if (G.over) { drag = null; const p = score(G); countGame(p); mode = p > 0 && (top5.length < 5 || p > top5[top5.length - 1].p) ? 'name' : 'end'; [392, 494, 588].forEach((f, i) => beep(f, .3, 'triangle', i * .13)); idle = 0; screen(); }
   }
   if (mode === 'name' || mode === 'end') { idle += dt; if (idle > 30) title(); }   // nobody there: back to the demo
   draw(now, dt); requestAnimationFrame(loop);
